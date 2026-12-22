@@ -275,6 +275,13 @@ def write_cif_with_mapping(
         altloc="first", model=1, bond_lenth_threshold=None
     )
 
+    # The mapping was built from Biopython's author IDs, whereas Protenix
+    # uses label IDs in chain_id. Avoid applying a map in the wrong namespace.
+    if np.any(atom_array.auth_asym_id != atom_array.chain_id):
+        raise ValueError(
+            "Cannot safely write mmCIF: author and label chain IDs differ"
+        )
+
     # Try to preserve original entry_id
     entry_id = getattr(parser, "entry_id", None) or read_entry_id_from_cif_text(
         generated_cif
