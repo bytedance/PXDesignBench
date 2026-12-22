@@ -194,11 +194,7 @@ def anchored_optimal_mapping_grouped(
     # Try anchors: for each shared sequence group, anchor ONE generated chain to EACH ref chain in that group
     shared = sorted(set(ref_groups.keys()) & set(gen_groups.keys()))
     if len(shared) == 0:
-        print("Can not find identical sequences!")
-        rename_map = {
-            gen_chains[i].id: gen_chains[i].id for i in range(len(gen_chains))
-        }
-        return rename_map, 0.0
+        raise ValueError("Cannot compute complex RMSD: no identical polymer sequences")
 
     for s in shared:
         gen_rep = gen_groups[s][
